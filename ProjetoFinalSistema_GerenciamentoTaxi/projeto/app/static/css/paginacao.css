@@ -1,0 +1,52 @@
+.paginacao {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 6px;
+    background-color: transparent;
+    color: #00bcd4;
+    border: 2px solid #00bcd4;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.paginacao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #00bcd4;
+    transition: left 0.3s ease;
+    z-index: 0;
+}
+
+.paginacao:hover::before {
+    left: 0;
+}
+
+.paginacao:hover {
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 188, 212, 0.3);
+    transform: translateY(-2px);
+}
+
+.paginacao span {
+    position: relative;
+    z-index: 1;
+}
+
+.paginacao-lista {
+    list-style-type: none; /* remove os pontinhos */
+    padding: 0;            /* remove o espaçamento interno */
+    margin: 0;             /* remove o espaçamento externo */
+    display: flex;         /* deixa os botões lado a lado */
+    flex-wrap: wrap;       /* permite quebrar linha se precisar */
+    gap: 8px;              /* adiciona um pequeno espaço entre os botões */
+    justify-content: center; /* centraliza a paginação */
+}

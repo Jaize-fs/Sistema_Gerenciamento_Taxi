@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Pagamento
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+<link rel="stylesheet" href="{% static 'css/paginacao.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+    <div class="container">
+        <h1>Lista de Pagamentos</h1>     
+
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Corrida</th>    
+                    <th>Forma Pagamento</th>
+                    <th>Valor Pago</th>
+                    <th>Data Pagamento</th> 
+                    <th>Ações</th>  
+                </tr>
+            </thead>
+            <tbody>
+                {% for pagamento in pagamentos %}
+                <tr>
+                    <td>{{ pagamento.corrida }}</td>
+                    <td>{{ pagamento.forma_pagamento }}</td>
+                    <td>{{ pagamento.valor_pago }}</td>
+                    <td>{{ pagamento.data_pagamento }}</td>
+                    <td><a href="{% url 'editar_pagamento' pagamento.id %}" class="editar_motorista">Editar</a>
+                    <a href="{% url 'excluir_pagamento' pagamento.id%}"
+                    class="editar_motorista">Excluir</a>
+                </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Nenhum pagamento registrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+<nav aria-label="Page navigation">
+  <ul class="paginacao-lista">
+    {% if pagamentos.number == 1 %}
+      <!-- Primeira / Anterior desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">&laquo; Primeira ({{ pagamentos.number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Anterior</a>
+      </li>
+    {% else %}
+      <!-- Primeira / Anterior ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'pagamento' %}?pgto=1">&laquo; Primeira (1)</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'pagamento' %}?ppgto={{ pagamentos.previous_page_number }}">Anterior ({{ pagamentos.previous_page_number }})</a>
+      </li>
+    {% endif %}
+
+    <!-- Página atual -->
+    <li>
+      <span class="paginacao" style="cursor: default; border-color: #6c757d; color: #6c757d;">
+        Página {{ pagamentos.number }} de {{ pagamentos.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if pagamentos.paginator.num_pages == pagamentos.number %}
+      <!-- Próxima / Última desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Próxima</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Última ({{ pagamentos.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% else %}
+      <!-- Próxima / Última ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'pagamento' %}?pgto={{ pagamentos.next_page_number }}">Próxima ({{ pagamentos.next_page_number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'pagamento' %}?pgto={{ pagamentos.paginator.num_pages }}">Última ({{ pagamentos.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+        <hr>
+
+        <h2>Cadastrar Pagamento</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <p>
+                <label>Corrida:</label>
+                {{ form.corrida }}
+            </p>
+            <p>
+                <label>Forma de pagamento:</label>
+                {{ form.forma_pagamento }}
+            </p>
+
+            <p id="valor-pago" style="font-weight:bold; color:rgb(33, 23, 216);"></p>
+            
+
+            <button type="submit">Pagar</button>
+        </form>
+    </div>
+
+ <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const corridaSelect = document.querySelector('#id_corrida');
+        const valorInfo = document.getElementById('valor-pago');
+
+        corridaSelect.addEventListener('change', function() {
+            const corridaId = this.value;
+            if (corridaId) {
+                fetch(`/dados_corrida/${corridaId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        valorInfo.textContent = `Valor a pagar: R$ ${data.valor_pago}`;
+                    });
+            } else {
+                valorInfo.textContent = '';
+            }
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Editar Veiculo
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Editar Veiculo</h1>
+
+    <div class="card shadow-sm p-4">
+        <!-- Importante: enctype para upload -->
+        <form method="POST" enctype="multipart/form-data">      
+            {% csrf_token %}    
+
+            <div class="mb-3">
+                <label for="id_motorista" class="form-label">Motorista</label>
+                {{ form.motorista }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_modelo" class="form-label">Modelo</label>
+                {{ form.modelo }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_placa" class="form-label">Placa</label>
+                {{ form.placa }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_status" class="form-label">Status</label>
+                {{ form.status }}
+            </div>
+
+            <!-- Campo de imagem -->
+            <div class="mb-3">
+                <label for="id_imagem" class="form-label">Imagem do Veículo</label>
+                {{ form.imagem }}
+            </div>
+
+            <!-- Exibição da imagem (ou mensagem se não houver) -->
+            {% if form.instance.imagem %}
+            <div class="mb-3 text-center">
+                <img src="{{ form.instance.imagem.url }}" alt="Imagem atual do veículo" width="300" class="rounded shadow-sm">
+            </div>
+            {% else %}
+            <div class="mb-3 text-center text-muted">
+                <p>Sem imagem cadastrada.</p>
+            </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>  
+                <a href="{% url 'veiculo' %}" class="voltar_motorista">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Corrida
+{% endblock %}
+
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+<link rel="stylesheet" href="{% static 'css/paginacao.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+    <div class="container">
+        <h1>Lista de Corridas</h1>
+
+        <table class="tabela">   
+            <thead>
+                <tr>
+                    <th>Passageiro</th>
+                    <th>Veiculo</th>
+                    <th>Origem</th>
+                    <th>Destino</th>
+                    <th>Distanca_km</th>
+                    <th>Valor_total</th>  
+                    <th>Ações</th>
+                     
+                </tr>
+            </thead>
+            <tbody>
+                {% for corrida in corridas %}
+                <tr>
+                    <td>{{ corrida.passageiro }}</td>
+                    <td>{{ corrida.veiculo }}</td>
+                    <td>{{ corrida.origem }}</td>
+                    <td>{{ corrida.destino }}</td>
+                    <td>{{ corrida.distancia_km }}</td>
+                    <td>{{ corrida.valor_total }}</td>
+                    <td><a href="{% url 'editar_corrida' corrida.id %}" class="editar_motorista">Editar</a>
+                    <a href="{% url 'excluir_corrida' corrida.id %}" class="editar_motorista">Excluir</a>
+                </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Nenhuma corrida cadastrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+<nav aria-label="Page navigation">
+  <ul class="paginacao-lista">
+    {% if corridas.number == 1 %}
+      <!-- Primeira / Anterior desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">&laquo; Primeira ({{ corridas.number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Anterior</a>
+      </li>
+    {% else %}
+      <!-- Primeira / Anterior ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'corrida' %}?pc=1">&laquo; Primeira (1)</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'corrida' %}?pc={{ corridas.previous_page_number }}">Anterior ({{ corridas.previous_page_number }})</a>
+      </li>
+    {% endif %}
+
+    <!-- Página atual -->
+    <li>
+      <span class="paginacao" style="cursor: default; border-color: #6c757d; color: #6c757d;">
+        Página {{ corridas.number }} de {{ corridas.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if corridas.paginator.num_pages == corridas.number %}
+      <!-- Próxima / Última desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Próxima</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Última ({{ corridas.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% else %}
+      <!-- Próxima / Última ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'corrida' %}?pc={{ corridas.next_page_number }}">Próxima ({{ corridas.next_page_number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'corrida' %}?pc={{ corridas.paginator.num_pages }}">Última ({{ corridas.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+
+
+        <hr>
+
+        <h2>Cadastrar Corrida</h2>
+           <form method="POST">
+    {% csrf_token %}
+    
+    <p>
+        {{ form.passageiro.label_tag }}
+        {{ form.passageiro }}
+    </p>
+    
+    <p>
+        {{ form.veiculo.label_tag }}
+        {{ form.veiculo }}
+    </p>
+    
+    <p>
+        {{ form.origem.label_tag }}
+        {{ form.origem }}
+    </p>
+    
+    <p>
+        {{ form.destino.label_tag }}
+        {{ form.destino }}
+    </p>
+    
+    <p>
+        {{ form.distancia_km.label_tag }}
+        {{ form.distancia_km }}
+        <span id="valorCorrida" style="margin-left: 10px; font-weight: bold;"></span>
+    </p>
+    
+    <button type="submit">Salvar</button>
+</form>
+        <script>
+                const distanciaInput = document.getElementById("id_distancia_km");
+                const valorSpan = document.getElementById("valorCorrida");
+
+                function calcularValor() {
+                    const distancia = parseFloat(distanciaInput.value);
+                    if (!isNaN(distancia)) {
+                        const valor = (distancia * 2.0).toFixed(2);
+                        valorSpan.textContent = `Valor estimado: R$ ${valor}`;
+                    } else {
+                        valorSpan.textContent = "";
+                    }
+                }
+
+                distanciaInput.addEventListener("input", calcularValor);
+        </script>
+    </div>
+
+{% endblock %}

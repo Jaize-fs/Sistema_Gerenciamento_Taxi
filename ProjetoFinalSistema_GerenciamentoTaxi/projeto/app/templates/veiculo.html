@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Veiculos
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+<link rel="stylesheet" href="{% static 'css/paginacao.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+    <div class="container">
+        <h1>Lista de veiculos</h1>
+
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Motorista</th>  
+                    <th>Modelo</th>
+                    <th>Placa</th>
+                    <th>Status</th>   
+                    <th>Veiculo</th> 
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for veiculo in veiculos %}
+                <tr>
+                    <td>{{ veiculo.motorista }}</td>
+                    <td>{{ veiculo.modelo }}</td>
+                    <td>{{ veiculo.placa }}</td>
+                    <td>{{ veiculo.status }}</td>
+                    <td>
+                      {% if veiculo.imagem %}
+                          <img src="{{ veiculo.imagem.url }}" alt="Imagem do veículo" width="200" class="rounded shadow-sm">
+                      {% else %}
+                          <p class="text-muted">Sem imagem cadastrada.</p>
+                      {% endif %}
+                    </td>
+                    <td><a href="{% url 'editar_veiculo' veiculo.id %}" class="editar_motorista">Editar</a>
+                    <a href="{% url 'excluir_veiculo' veiculo.id %}" class="editar_motorista">Excluir</a>
+                </td>
+                    
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Nenhum veiculo cadastrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+<nav aria-label="Page navigation">   
+  <ul class="paginacao-lista">
+    {% if veiculos.number == 1 %}
+      <!-- Primeira / Anterior desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">&laquo; Primeira ({{ veiculos.number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Anterior</a>
+      </li>
+    {% else %}
+      <!-- Primeira / Anterior ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'veiculo' %}?pv=1">&laquo; Primeira (1)</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'veiculo' %}?pv={{ veiculos.previous_page_number }}">Anterior ({{ veiculos.previous_page_number }})</a>
+      </li>
+    {% endif %}
+
+    <!-- Página atual -->
+    <li>
+      <span class="paginacao" style="cursor: default; border-color: #6c757d; color: #6c757d;">
+        Página {{ veiculos.number }} de {{ veiculos.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if veiculos.paginator.num_pages == veiculos.number %}
+      <!-- Próxima / Última desabilitados -->
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Próxima</a>
+      </li>
+      <li>
+        <a class="paginacao" href="#" style="cursor: default;">Última ({{ veiculos.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% else %}
+      <!-- Próxima / Última ativos -->
+      <li>
+        <a class="paginacao" href="{% url 'veiculo' %}?pv={{ veiculos.next_page_number }}">Próxima ({{ veiculos.next_page_number }})</a>
+      </li>
+      <li>
+        <a class="paginacao" href="{% url 'veiculo' %}?pv={{ veiculos.paginator.num_pages }}">Última ({{ veiculos.paginator.num_pages }}) &raquo;</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+        <hr>
+        <h2>Cadastrar veiculo</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+{% endblock %}

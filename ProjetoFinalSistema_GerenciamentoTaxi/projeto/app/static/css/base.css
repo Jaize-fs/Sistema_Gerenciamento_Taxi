@@ -1,0 +1,130 @@
+/* base.css */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+header {
+    background-color: #0077cc;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+   
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar a:hover {
+    background-color: #005fa3;
+}
+
+main.conteudo {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+footer {
+    display:flex;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background-color: #0077cc;
+    color: white;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Container do botão Sair */
+.logout-container {
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    margin: 20px; /* espaço acima e abaixo */
+}
+
+/* Estilo do botão Sair */
+.logout-container button {
+    background-color: #e74c3c; /* vermelho chamativo */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.logout-container button:hover {
+    background-color: #c0392b; /* vermelho mais escuro ao passar o mouse */
+    transform: scale(1.05); /* efeito de leve aumento */
+}
+p{
+    text-align: justify;
+}
+
+@media (max-width: 900px) {
+    /* Navbar responsiva */
+    .navbar {
+        display: flex;
+        flex-direction: row;
+    }
+
+  .navbar ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    }
+
+    .navbar a {
+        font-size: 12px;
+        padding: 4px 8px;    
+    }
+
+    * Container do botão Sair */
+    .logout-container {
+        display: flex;
+        justify-content: center; /* centraliza horizontalmente */
+        margin: 5px; /* espaço acima e abaixo */
+    }
+
+    /* Estilo do botão Sair */
+    .logout-container button {
+        background-color: #e74c3c; /* vermelho chamativo */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+  
+}

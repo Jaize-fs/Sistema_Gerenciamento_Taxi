@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Sistema Web{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block estiloCss %}
+
+    {% endblock %}
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="{% url 'inicio' %}">Início</a></li>
+                <li><a href="{% url 'motorista' %}">Motoristas</a></li>
+                <li><a href="{% url 'veiculo' %}">Veículos</a></li>
+                <li><a href="{% url 'passageiro' %}">Pasageiros</a></li>
+                <li><a href="{% url 'corrida' %}">Corridas</a></li>
+                <li><a href="{% url 'pagamento' %}">Pagamentos</a></li>
+            </ul>
+            {% if user.is_authenticated %}
+            <div class="logout-container">
+                <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Sair</button>
+                </form>
+             </div>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="conteudo">
+        {% block conteudo %}
+        <!-- Conteúdo específico da página vai aqui -->
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; {{ now|date:"Y" }} - sistema de gerenciamento de taxi | Desenvolvido por Jaize</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Passageiro
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+<link rel="stylesheet" href="{% static 'css/paginacao.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container">
+    <h1>Lista de Passageiros</h1>
+
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Imagem</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for passageiro in passageiros %}
+            <tr>
+                <td>{{ passageiro.nome }}</td>
+                <td>{{ passageiro.cpf }}</td>
+                <td>{{ passageiro.telefone }}</td>
+                <td>{{ passageiro.email }}</td>
+                <td>
+                    {% if passageiro.imagem_passageiro %}
+                        <img src="{{ passageiro.imagem_passageiro.url }}" alt="Imagem do passageiro" width="200px" class="rounded shadow-sm">
+                    {% else %}
+                        <span class="text-muted">Sem imagem</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'editar_passageiro' passageiro.id %}" class="editar_motorista">Editar</a>
+                    <a href="{% url 'excluir_passageiro' passageiro.id %}" class="editar_motorista">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Nenhum passageiro cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav aria-label="Page navigation">
+        <ul class="paginacao-lista">
+            {% if passageiros.number == 1 %}
+            <li><a class="paginacao" href="#" style="cursor: default;">&laquo; Primeira ({{ passageiros.number }})</a></li>
+            <li><a class="paginacao" href="#" style="cursor: default;">Anterior</a></li>
+            {% else %}
+            <li><a class="paginacao" href="{% url 'passageiro' %}?pp=1">&laquo; Primeira (1)</a></li>
+            <li><a class="paginacao" href="{% url 'passageiro' %}?pp={{ passageiros.previous_page_number }}">Anterior ({{ passageiros.previous_page_number }})</a></li>
+            {% endif %}
+
+            <li>
+                <span class="paginacao" style="cursor: default; border-color: #6c757d; color: #6c757d;">
+                    Página {{ passageiros.number }} de {{ passageiros.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if passageiros.paginator.num_pages == passageiros.number %}
+            <li><a class="paginacao" href="#" style="cursor: default;">Próxima</a></li>
+            <li><a class="paginacao" href="#" style="cursor: default;">Última ({{ passageiros.paginator.num_pages }}) &raquo;</a></li>
+            {% else %}
+            <li><a class="paginacao" href="{% url 'passageiro' %}?pp={{ passageiros.next_page_number }}">Próxima ({{ passageiros.next_page_number }})</a></li>
+            <li><a class="paginacao" href="{% url 'passageiro' %}?pp={{ passageiros.paginator.num_pages }}">Última ({{ passageiros.paginator.num_pages }}) &raquo;</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <hr>
+
+    <h2>Cadastrar Passageiros</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar</button>
+    </form>
+</div>
+{% endblock %}

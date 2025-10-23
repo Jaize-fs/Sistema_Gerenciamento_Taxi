@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Editar Corrida
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Editar Corrida</h1>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST">      
+            {% csrf_token %}    
+            
+            <div class="mb-3">
+                <label for="id_passageiro" class="form-label">Passageiro</label>
+                {{ form.passageiro }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_veiculo" class="form-label">Veiculo</label>
+                {{ form.veiculo }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_origem" class="form-label">Origem</label>
+                {{ form.origem }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_destino" class="form-label">Destino</label>
+                {{ form.destino }}
+            </div>
+
+             <div class="mb-3">
+                <label for="id_distancia_km" class="form-label">Distanca km</label>
+                {{ form.distancia_km }}
+            </div>
+
+             <div class="mb-3">
+                <span id="valorCorrida" style="margin-left: 10px; font-weight: bold;"></span>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>  
+                <p>
+                    <a href="{% url 'corrida' %}" class="voltar_motorista">Voltar</a>
+                </p>
+                
+            </div>
+        </form>
+         <script>
+                const distanciaInput = document.getElementById("id_distancia_km");
+                const valorSpan = document.getElementById("valorCorrida");
+
+                function calcularValor() {
+                    const distancia = parseFloat(distanciaInput.value);
+                    if (!isNaN(distancia)) {
+                        const valor = (distancia * 2.0).toFixed(2);
+                        valorSpan.textContent = `Valor estimado: R$ ${valor}`;
+                    } else {
+                        valorSpan.textContent = "";
+                    }
+                }
+
+                distanciaInput.addEventListener("input", calcularValor);
+        </script>
+    </div>
+</div>
+{% endblock %}          

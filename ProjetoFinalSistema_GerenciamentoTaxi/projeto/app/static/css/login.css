@@ -1,0 +1,118 @@
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === FUNDO COLORIDO SUAVE === */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb, #fbc2eb);
+  background-size: 300% 300%;
+  animation: moveGradient 8s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === FORMULÁRIO === */
+form {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 45px 50px;
+  width: 340px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+/* === TÍTULO === */
+form::before {
+  content: "Bem-vindo!";
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #5c6bc0;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* === CAMPOS === */
+form p {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 6px;
+  display: block;
+}
+
+form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0e7ff;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+  background-color: #f8f9ff;
+}
+
+form input:focus {
+  border-color: #5c6bc0;
+  box-shadow: 0 0 8px rgba(92, 107, 192, 0.3);
+}
+
+/* === BOTÃO === */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  background-size: 200% 200%;
+  color: #333;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-position: right center;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(161, 196, 253, 0.4);
+}
+
+/* === ANIMAÇÕES === */
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 400px) {
+  form {
+    width: 90%;
+    padding: 35px;
+  }
+}

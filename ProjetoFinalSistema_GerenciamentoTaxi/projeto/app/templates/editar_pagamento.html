@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Editar Pagamento
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Editar Pagamento</h1>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST">      
+            {% csrf_token %}    
+            
+            <div class="mb-3">
+                <label for="id_corrida" class="form-label">Corrida</label>
+                <p class="form-control bg-light">{{ form.instance.corrida }}</p>
+            </div>
+
+            <div class="mb-3">
+                <label for="id_forma_pagamento" class="form-label">Forma Pagamento</label>
+                {{ form.forma_pagamento}}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_valor_pago" class="form-label">Valor Pago</label>
+                <p class="form-control bg-light">{{ form.instance.valor_pago}}</p>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Data do Pagamento</label>
+                <p class="form-control bg-light">{{ form.instance.data_pagamento|date:"d/m/Y H:i" }}</p>
+            </div>
+                 
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>  
+                <p>
+                    <a href="{% url 'pagamento' %}" class="voltar_motorista">Voltar</a>
+                </p>
+                
+            </div>
+        </form>
+    
+    </div>
+</div>
+{% endblock %}          

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Editar Motorista
+{% endblock %}
+
+{% block estiloCss %}
+<link rel="stylesheet" href="{% static 'css/formulario.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">Editar Motorista</h1>
+
+    <div class="card shadow-sm p-4">
+        <!-- enctype necessário para upload de imagem -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="id_nome" class="form-label">Nome</label>
+                {{ form.nome }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_cpf" class="form-label">CPF</label>
+                {{ form.cpf }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_cnh" class="form-label">CNH</label>
+                {{ form.cnh }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_telefone" class="form-label">Telefone</label>
+                {{ form.telefone }}
+            </div>
+
+            <!-- Campo de imagem -->
+            <div class="mb-3">
+                <label for="id_imagem_motorista" class="form-label">Imagem do Motorista</label>
+                {{ form.imagem_motorista }}
+            </div>
+
+            <!-- Exibição da imagem atual -->
+            {% if motorista.imagem_motorista %}
+            <div class="mb-3 text-center">
+                <img src="{{ motorista.imagem_motorista.url }}" alt="Imagem atual do motorista" width="200" class="rounded shadow-sm">
+            </div>
+            {% else %}
+            <div class="mb-3 text-center text-muted">
+                <p>Sem imagem cadastrada.</p>
+            </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                <a href="{% url 'motorista' %}" class="voltar_motorista">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
