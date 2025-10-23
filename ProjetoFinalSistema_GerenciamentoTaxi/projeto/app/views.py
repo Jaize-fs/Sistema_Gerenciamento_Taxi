@@ -12,7 +12,7 @@ def motorista_view(request):
     motorista_lista_paginada = Paginator(lista_motoristas, 2).get_page(pm)
     form = MotoristaForm()
     if request.method == "POST":
-        form = MotoristaForm(request.POST)
+        form = MotoristaForm(request.POST, request.FILES) 
         if form.is_valid():
             form.save()
             return redirect('motorista')  # redireciona para limpar o formulário
